@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
+      "date": "2026.11.29",
+      "text": "새 영상 · make a wish 🎂😎",
+      "url": "https://www.youtube.com/watch?v=Yk6qAZnJjMk",
+      "src": "yt"
+    },
+    {
+      "date": "2026.11.29",
+      "text": "새 영상 · HAPPY BIRTHDAY TO MINAMI 🎂💙",
+      "url": "https://www.youtube.com/watch?v=yEljrN2x5iM",
+      "src": "yt"
+    },
+    {
       "date": "2026.11.27",
       "text": "새 영상 · 도가니탕 좋아해?",
       "url": "https://www.youtube.com/watch?v=8mPNjs6M_9o",
-      "src": "yt"
-    },
-    {
-      "date": "2026.11.27",
-      "text": "새 영상 · 10대 마지막 생일 🎂💜",
-      "url": "https://www.youtube.com/watch?v=ckEm_y-72ew",
-      "src": "yt"
-    },
-    {
-      "date": "2026.11.27",
-      "text": "새 영상 · HAPPY BIRTHDAY TO ZENA 🎂💜",
-      "url": "https://www.youtube.com/watch?v=Mpo3ewHttyQ",
       "src": "yt"
     },
     {
