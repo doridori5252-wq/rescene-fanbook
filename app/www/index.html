@@ -212,6 +212,9 @@ body[data-kind="chat"] .stock-only{display:none}
 .pcu-ico{width:42px;height:42px;border-radius:var(--r-ctl);display:grid;place-items:center;background:var(--cu);color:var(--on-pen);font-weight:700;font-size:14px}
 #authBox .signup-only{display:none}
 #authBox[data-mode="signup"] .signup-only{display:grid}
+#authBox[data-mode="signup"] .login-only{display:none}
+#authBox[data-mode="reset"] #authSeg,#authBox[data-mode="reset"] #authForm{display:none}
+#authBox:not([data-mode="reset"]) #resetForm{display:none}
 body.authed .nick{visibility:hidden}
 
 /* 수상 */
@@ -515,7 +518,22 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
           <p class="meta" style="margin:0">광고·홍보 메일은 보내지 않아서 따로 동의받지 않아요. 만 14세 미만은 가입할 수 없어요.</p>
         </fieldset>
         <button type="submit" class="btn" id="aSubmit">로그인</button>
+        <button type="button" class="linkbtn login-only" id="forgot">비밀번호를 잊었어요</button>
         <p class="note" id="authMsg" role="status" aria-live="polite">글을 쓰려면 로그인해 주세요. 읽기는 누구나 할 수 있어요.</p>
+      </form>
+      <!-- 비밀번호 찾기: 메일로 받은 인증번호 + 새 비밀번호 (링크를 누르지 않아도 앱 안에서 끝나요) -->
+      <form class="stack" id="resetForm" autocomplete="on">
+        <h3 style="margin:0;font-size:16px">비밀번호 다시 정하기</h3>
+        <p class="meta" style="margin:0">가입한 이메일로 인증번호를 보내 드려요. 메일에 적힌 번호와 새 비밀번호를 넣으면 바로 바뀌어요.</p>
+        <label class="fld"><span>가입한 이메일</span><input id="rEmail" name="email" type="email" autocomplete="email" spellcheck="false" required placeholder="me@example.com"></label>
+        <button type="button" class="btn" id="rSend">인증번호 받기</button>
+        <div class="stack" id="rStep2" hidden>
+          <label class="fld"><span>메일로 받은 인증번호</span><input id="rCode" name="code" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" maxlength="10" placeholder="숫자 6자리"></label>
+          <label class="fld"><span>새 비밀번호</span><input id="rPass" name="new-password" type="password" autocomplete="new-password" minlength="6" placeholder="6자 이상"></label>
+          <button type="submit" class="btn" id="rSubmit">비밀번호 바꾸기</button>
+        </div>
+        <p class="note" id="resetMsg" role="status" aria-live="polite"></p>
+        <button type="button" class="linkbtn" id="rBack">로그인으로 돌아가기</button>
       </form>
     </div>
     <div class="row" id="authIn" hidden>
@@ -661,7 +679,7 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
 </div></footer>
 
 <script type="application/json" id="seed">{
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -682,21 +700,21 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
   },
   "news": [
     {
-      "date": "2026.11.25",
-      "text": "새 영상 · 리모와 MZ즈 🖤❤️",
-      "url": "https://www.youtube.com/watch?v=YFc7d_J1uvI",
+      "date": "2026.11.29",
+      "text": "새 영상 · make a wish 🎂😎",
+      "url": "https://www.youtube.com/watch?v=Yk6qAZnJjMk",
       "src": "yt"
     },
     {
-      "date": "2026.11.25",
-      "text": "새 영상 · #엄지 선배님에게 빠져들지 Do you? @EHSBUJ.official",
-      "url": "https://www.youtube.com/watch?v=C3CS5PcpJgE",
+      "date": "2026.11.29",
+      "text": "새 영상 · HAPPY BIRTHDAY TO MINAMI 🎂💙",
+      "url": "https://www.youtube.com/watch?v=yEljrN2x5iM",
       "src": "yt"
     },
     {
-      "date": "2026.11.24",
-      "text": "새 영상 · 🖤센둥이들🖤",
-      "url": "https://www.youtube.com/watch?v=r7_e9D30BNI",
+      "date": "2026.11.27",
+      "text": "새 영상 · 도가니탕 좋아해?",
+      "url": "https://www.youtube.com/watch?v=8mPNjs6M_9o",
       "src": "yt"
     },
     {
@@ -1488,6 +1506,34 @@ $("#authForm").addEventListener("submit",async e=>{e.preventDefault();const msg=
       :/Password/i.test(m)?"비밀번호는 6자 이상으로 정해 주세요."
       :"연결이 잘 안 돼요. 인터넷을 확인하고 다시 눌러 주세요."}
   $("#aSubmit").disabled=false;loadPosts()});
+// ---- 비밀번호 찾기 ----
+$("#forgot").addEventListener("click",()=>{$("#rEmail").value=$("#aEmail").value.trim();$("#resetMsg").textContent="";setAuthMode("reset");$("#rEmail").focus()});
+$("#rBack").addEventListener("click",()=>{$("#rStep2").hidden=true;$("#rCode").value="";$("#rPass").value="";setAuthMode("login")});
+$("#rSend").addEventListener("click",async()=>{const msg=$("#resetMsg"),email=$("#rEmail").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="가입할 때 쓴 이메일을 정확히 넣어 주세요.";$("#rEmail").focus();return}
+  const b=$("#rSend");b.disabled=true;
+  try{await sbRaw("/auth/v1/recover",{method:"POST",body:JSON.stringify({email})});
+    $("#rStep2").hidden=false;b.textContent="인증번호 다시 받기";
+    msg.textContent="가입된 이메일이면 인증번호가 곧 도착해요. 메일함(안 보이면 스팸함)을 확인해 주세요.";$("#rCode").focus()}
+  catch(err){msg.textContent=err.status===429||/rate|seconds/i.test(String(err.message))?"조금 전에 보냈어요. 1분쯤 뒤에 다시 눌러 주세요."
+    :"인증번호를 보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요."}
+  b.disabled=false});
+$("#resetForm").addEventListener("submit",async e=>{e.preventDefault();const msg=$("#resetMsg");
+  const email=$("#rEmail").value.trim(),code=$("#rCode").value.replace(/\D/g,""),password=$("#rPass").value;
+  if($("#rStep2").hidden){$("#rSend").click();return}
+  if(code.length<6){msg.textContent="메일로 받은 인증번호를 모두 넣어 주세요.";$("#rCode").focus();return}
+  if(password.length<6){msg.textContent="새 비밀번호는 6자 이상으로 정해 주세요.";$("#rPass").focus();return}
+  const b=$("#rSubmit");b.disabled=true;
+  try{const s=await sbRaw("/auth/v1/verify",{method:"POST",body:JSON.stringify({type:"recovery",email,token:code})});
+    await sbRaw("/auth/v1/user",{method:"PUT",body:JSON.stringify({password})},s.access_token);
+    setSession(s);$("#rCode").value="";$("#rPass").value="";$("#rStep2").hidden=true;$("#rSend").textContent="인증번호 받기";
+    setAuthMode("login");$("#authMsg").textContent="비밀번호를 바꿨어요. 지금 로그인된 상태예요.";loadPosts()}
+  catch(err){const m=String(err.message||"");
+    msg.textContent=/expired|invalid|otp/i.test(m)||err.status===403?"인증번호가 맞지 않거나 시간이 지났어요. 인증번호를 다시 받아 주세요."
+      :/different|same/i.test(m)?"지금 쓰는 비밀번호와 다르게 정해 주세요."
+      :/Password/i.test(m)?"새 비밀번호는 6자 이상으로 정해 주세요."
+      :"비밀번호를 바꾸지 못했어요. 인터넷을 확인하고 다시 눌러 주세요."}
+  b.disabled=false});
 $("#logout").addEventListener("click",async()=>{try{await sbRaw("/auth/v1/logout",{method:"POST"},session&&session.access_token)}catch(e){}setSession(null);loadPosts()});
 $("#cAll").addEventListener("change",e=>document.querySelectorAll(".cReq").forEach(c=>c.checked=e.target.checked));
 $("#consent").addEventListener("change",e=>{if(e.target.classList.contains("cReq"))$("#cAll").checked=[...document.querySelectorAll(".cReq")].every(c=>c.checked)});
