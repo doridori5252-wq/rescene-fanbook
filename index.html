@@ -1507,11 +1507,13 @@ $("#authForm").addEventListener("submit",async e=>{e.preventDefault();const msg=
       :"연결이 잘 안 돼요. 인터넷을 확인하고 다시 눌러 주세요."}
   $("#aSubmit").disabled=false;loadPosts()});
 // ---- 비밀번호 찾기 ----
+// 인증번호는 한 번만 쓸 수 있어서, 확인된 뒤 새 비밀번호만 거절되면 확인된 세션으로 다시 시도한다
+let recov=null;
 $("#forgot").addEventListener("click",()=>{$("#rEmail").value=$("#aEmail").value.trim();$("#resetMsg").textContent="";setAuthMode("reset");$("#rEmail").focus()});
 $("#rBack").addEventListener("click",()=>{$("#rStep2").hidden=true;$("#rCode").value="";$("#rPass").value="";setAuthMode("login")});
 $("#rSend").addEventListener("click",async()=>{const msg=$("#resetMsg"),email=$("#rEmail").value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent="가입할 때 쓴 이메일을 정확히 넣어 주세요.";$("#rEmail").focus();return}
-  const b=$("#rSend");b.disabled=true;
+  const b=$("#rSend");b.disabled=true;recov=null;
   try{await sbRaw("/auth/v1/recover",{method:"POST",body:JSON.stringify({email})});
     $("#rStep2").hidden=false;b.textContent="인증번호 다시 받기";
     msg.textContent="가입된 이메일이면 인증번호가 곧 도착해요. 메일함(안 보이면 스팸함)을 확인해 주세요.";$("#rCode").focus()}
@@ -1521,13 +1523,14 @@ $("#rSend").addEventListener("click",async()=>{const msg=$("#resetMsg"),email=$(
 $("#resetForm").addEventListener("submit",async e=>{e.preventDefault();const msg=$("#resetMsg");
   const email=$("#rEmail").value.trim(),code=$("#rCode").value.replace(/\D/g,""),password=$("#rPass").value;
   if($("#rStep2").hidden){$("#rSend").click();return}
-  if(code.length<6){msg.textContent="메일로 받은 인증번호를 모두 넣어 주세요.";$("#rCode").focus();return}
+  if(!recov&&code.length<6){msg.textContent="메일로 받은 인증번호를 모두 넣어 주세요.";$("#rCode").focus();return}
   if(password.length<6){msg.textContent="새 비밀번호는 6자 이상으로 정해 주세요.";$("#rPass").focus();return}
   const b=$("#rSubmit");b.disabled=true;
-  try{const s=await sbRaw("/auth/v1/verify",{method:"POST",body:JSON.stringify({type:"recovery",email,token:code})});
+  try{if(!recov||recov.email!==email)recov={email,s:await sbRaw("/auth/v1/verify",{method:"POST",body:JSON.stringify({type:"recovery",email,token:code})})};
+    const s=recov.s;
     await sbRaw("/auth/v1/user",{method:"PUT",body:JSON.stringify({password})},s.access_token);
-    setSession(s);$("#rCode").value="";$("#rPass").value="";$("#rStep2").hidden=true;$("#rSend").textContent="인증번호 받기";
-    setAuthMode("login");$("#authMsg").textContent="비밀번호를 바꿨어요. 지금 로그인된 상태예요.";loadPosts()}
+    recov=null;setSession(s);$("#rCode").value="";$("#rPass").value="";$("#rStep2").hidden=true;$("#rSend").textContent="인증번호 받기";
+    setAuthMode("login");const done=$("#withdrawMsg");done.hidden=false;done.textContent="비밀번호를 바꿨어요. 지금 로그인된 상태예요.";loadPosts()}
   catch(err){const m=String(err.message||"");
     msg.textContent=/expired|invalid|otp/i.test(m)||err.status===403?"인증번호가 맞지 않거나 시간이 지났어요. 인증번호를 다시 받아 주세요."
       :/different|same/i.test(m)?"지금 쓰는 비밀번호와 다르게 정해 주세요."
