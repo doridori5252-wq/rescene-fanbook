@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,6 +20,12 @@
   },
   "news": [
     {
+      "date": "2026.12.01",
+      "text": "새 영상 · 😉🫦",
+      "url": "https://www.youtube.com/watch?v=1q7Z_Y1x8hs",
+      "src": "yt"
+    },
+    {
       "date": "2026.11.30",
       "text": "새 영상 · RESCENE (리센느) '백화요란(Inside Out)' Recording Behind",
       "url": "https://www.youtube.com/watch?v=-glMdOcqLEo",
@@ -29,12 +35,6 @@
       "date": "2026.11.29",
       "text": "새 영상 · make a wish 🎂😎",
       "url": "https://www.youtube.com/watch?v=Yk6qAZnJjMk",
-      "src": "yt"
-    },
-    {
-      "date": "2026.11.29",
-      "text": "새 영상 · HAPPY BIRTHDAY TO MINAMI 🎂💙",
-      "url": "https://www.youtube.com/watch?v=yEljrN2x5iM",
       "src": "yt"
     },
     {
