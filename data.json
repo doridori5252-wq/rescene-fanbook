@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,6 +20,12 @@
   },
   "news": [
     {
+      "date": "2026.12.06",
+      "text": "새 영상 · 고양이 귀여워하는 중",
+      "url": "https://www.youtube.com/watch?v=4dwVI_fg3AM",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.05",
       "text": "새 영상 · 2026 AAA 🏆🖤",
       "url": "https://www.youtube.com/watch?v=hwnNIMlVd7M",
@@ -29,12 +35,6 @@
       "date": "2026.12.05",
       "text": "새 영상 · 나만 믿어",
       "url": "https://www.youtube.com/watch?v=YocR9Jw20n8",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.03",
-      "text": "새 영상 · RESCENE (리센느) ‘PULSE’ Showcase Behind",
-      "url": "https://www.youtube.com/watch?v=LE9uSfzVJp8",
       "src": "yt"
     },
     {
