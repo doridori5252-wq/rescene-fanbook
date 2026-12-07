@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,6 +20,12 @@
   },
   "news": [
     {
+      "date": "2026.12.07",
+      "text": "새 영상 · 다 죽자 등장",
+      "url": "https://www.youtube.com/watch?v=G8KE4M_4K1Q",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.06",
       "text": "새 영상 · 고양이 귀여워하는 중",
       "url": "https://www.youtube.com/watch?v=4dwVI_fg3AM",
@@ -29,12 +35,6 @@
       "date": "2026.12.05",
       "text": "새 영상 · 2026 AAA 🏆🖤",
       "url": "https://www.youtube.com/watch?v=hwnNIMlVd7M",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.05",
-      "text": "새 영상 · 나만 믿어",
-      "url": "https://www.youtube.com/watch?v=YocR9Jw20n8",
       "src": "yt"
     },
     {
@@ -656,6 +656,11 @@
   },
   "videos": [
     {
+      "id": "G8KE4M_4K1Q",
+      "title": "다 죽자 등장",
+      "date": "2026.12.07"
+    },
+    {
       "id": "4dwVI_fg3AM",
       "title": "고양이 귀여워하는 중",
       "date": "2026.12.06"
@@ -689,11 +694,6 @@
       "id": "1q7Z_Y1x8hs",
       "title": "😉🫦",
       "date": "2026.12.01"
-    },
-    {
-      "id": "-glMdOcqLEo",
-      "title": "RESCENE (리센느) '백화요란(Inside Out)' Recording Behind",
-      "date": "2026.11.30"
     }
   ]
 }
