@@ -160,6 +160,28 @@ def parse_videos(xml_text, today):
     return out[:YT_KEEP]
 
 
+VID_KEEP = 8         # 첫 화면 「새 영상」 썸네일 줄에 남길 수
+VID_DAYS = 45
+
+
+def parse_video_cards(xml_text, today):
+    """공식 유튜브 채널 RSS → 썸네일 카드 [{id,title,date}] (최신순)"""
+    import xml.etree.ElementTree as ET
+    ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
+    out = []
+    for e in ET.fromstring(xml_text).findall('a:entry', ns):
+        vid = (e.findtext('yt:videoId', '', ns) or '').strip()
+        title = re.sub(r'\s+', ' ', e.findtext('a:title', '', ns) or '').strip()
+        pub = (e.findtext('a:published', '', ns) or '')[:10]
+        if not re.fullmatch(r'[\w-]{11}', vid) or not title or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', pub):
+            continue
+        if (today - datetime.strptime(pub, '%Y-%m-%d').date()).days > VID_DAYS:
+            continue
+        out.append({'id': vid, 'title': title[:80], 'date': pub.replace('-', '.')})
+    out.sort(key=lambda x: x['date'], reverse=True)
+    return out[:VID_KEEP]
+
+
 def merge_news(old, videos):
     """손으로 넣은 소식은 그대로 두고, 유튜브 소식은 최신 것으로 바꾼다"""
     kept = [n for n in old if n.get('src') != 'yt']
@@ -189,6 +211,7 @@ def main():
         feed = urllib.request.urlopen(req, timeout=30).read().decode('utf-8')
         today = datetime.now(timezone(timedelta(hours=9))).date()
         data['news'] = merge_news(data['news'], parse_videos(feed, today))
+        data['videos'] = parse_video_cards(feed, today)
     except Exception as e:
         print('유튜브 소식 갱신 건너뜀:', e)
     try:
