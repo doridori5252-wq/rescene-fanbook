@@ -182,6 +182,23 @@ def parse_video_cards(xml_text, today):
     return out[:VID_KEEP]
 
 
+def merge_mv(old, xml_text):
+    """새 곡 뮤직비디오가 올라오면 곡 이름 → 영상 아이디를 붙인다 (이미 있는 건 안 바꿈)
+    제목 예: RESCENE (리센느) 'With' Official MV  /  ‘LOVE ATTACK’ Official MV"""
+    import xml.etree.ElementTree as ET
+    ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
+    mv = dict(old)
+    have = {k.lower() for k in mv}
+    for e in ET.fromstring(xml_text).findall('a:entry', ns):
+        vid = (e.findtext('yt:videoId', '', ns) or '').strip()
+        title = e.findtext('a:title', '', ns) or ''
+        m = re.search(r"['‘’\"]([^'‘’\"]{1,40})['‘’\"]\s*(?:Official\s+)?M/?V\b(?!\s*\()", title)
+        if m and re.fullmatch(r'[\w-]{11}', vid) and m.group(1).strip().lower() not in have:
+            mv[m.group(1).strip()] = vid
+            have.add(m.group(1).strip().lower())
+    return mv
+
+
 def merge_news(old, videos):
     """손으로 넣은 소식은 그대로 두고, 유튜브 소식은 최신 것으로 바꾼다"""
     kept = [n for n in old if n.get('src') != 'yt']
@@ -212,6 +229,7 @@ def main():
         today = datetime.now(timezone(timedelta(hours=9))).date()
         data['news'] = merge_news(data['news'], parse_videos(feed, today))
         data['videos'] = parse_video_cards(feed, today)
+        data['mv'] = merge_mv(data.get('mv', {}), feed)
     except Exception as e:
         print('유튜브 소식 갱신 건너뜀:', e)
     try:
