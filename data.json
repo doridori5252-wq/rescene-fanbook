@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
-      "date": "2026.12.07",
-      "text": "새 영상 · 다 죽자 등장",
-      "url": "https://www.youtube.com/watch?v=G8KE4M_4K1Q",
+      "date": "2026.12.08",
+      "text": "새 영상 · 메라디오🍀☀️",
+      "url": "https://www.youtube.com/watch?v=nZODjoaUW3Y",
       "src": "yt"
     },
     {
-      "date": "2026.12.06",
-      "text": "새 영상 · 고양이 귀여워하는 중",
-      "url": "https://www.youtube.com/watch?v=4dwVI_fg3AM",
+      "date": "2026.12.08",
+      "text": "새 영상 · 천송이가 랩을 한다 쏭쏭쏭",
+      "url": "https://www.youtube.com/watch?v=KDNx-drjXfs",
       "src": "yt"
     },
     {
-      "date": "2026.12.05",
-      "text": "새 영상 · 2026 AAA 🏆🖤",
-      "url": "https://www.youtube.com/watch?v=hwnNIMlVd7M",
+      "date": "2026.12.08",
+      "text": "새 영상 · 같이 한번 해볼래",
+      "url": "https://www.youtube.com/watch?v=Kf0VZlp7Mg4",
       "src": "yt"
     },
     {
@@ -656,6 +656,26 @@
   },
   "videos": [
     {
+      "id": "nZODjoaUW3Y",
+      "title": "메라디오🍀☀️",
+      "date": "2026.12.08"
+    },
+    {
+      "id": "KDNx-drjXfs",
+      "title": "천송이가 랩을 한다 쏭쏭쏭",
+      "date": "2026.12.08"
+    },
+    {
+      "id": "Kf0VZlp7Mg4",
+      "title": "같이 한번 해볼래",
+      "date": "2026.12.08"
+    },
+    {
+      "id": "7fEpAXQTJQU",
+      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ 나니와단시 선배님@naniwadanshi",
+      "date": "2026.12.08"
+    },
+    {
       "id": "G8KE4M_4K1Q",
       "title": "다 죽자 등장",
       "date": "2026.12.07"
@@ -674,26 +694,6 @@
       "id": "YocR9Jw20n8",
       "title": "나만 믿어",
       "date": "2026.12.05"
-    },
-    {
-      "id": "LE9uSfzVJp8",
-      "title": "RESCENE (리센느) ‘PULSE’ Showcase Behind",
-      "date": "2026.12.03"
-    },
-    {
-      "id": "4Ldam_klmr0",
-      "title": "냠냠",
-      "date": "2026.12.03"
-    },
-    {
-      "id": "bwwaV0vdYKs",
-      "title": "🩶🫶🩶",
-      "date": "2026.12.02"
-    },
-    {
-      "id": "1q7Z_Y1x8hs",
-      "title": "😉🫦",
-      "date": "2026.12.01"
     }
   ]
 }
