@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
-      "date": "2026.12.08",
-      "text": "새 영상 · 메라디오🍀☀️",
-      "url": "https://www.youtube.com/watch?v=nZODjoaUW3Y",
+      "date": "2026.12.09",
+      "text": "새 영상 · 엔딩요정만큼 탐나는 썸네일요정 | RESCENE (리센느) ‘With’, ‘백화요란’ 음악방송 Behind",
+      "url": "https://www.youtube.com/watch?v=58SBYuq6wng",
       "src": "yt"
     },
     {
-      "date": "2026.12.08",
-      "text": "새 영상 · 천송이가 랩을 한다 쏭쏭쏭",
-      "url": "https://www.youtube.com/watch?v=KDNx-drjXfs",
+      "date": "2026.12.09",
+      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #TAEHYUN 선배님@TXT_bighit",
+      "url": "https://www.youtube.com/watch?v=A70Yepo5zik",
       "src": "yt"
     },
     {
-      "date": "2026.12.08",
-      "text": "새 영상 · 같이 한번 해볼래",
-      "url": "https://www.youtube.com/watch?v=Kf0VZlp7Mg4",
+      "date": "2026.12.09",
+      "text": "새 영상 · 잡아먹을지도 몰라요 @plave_official",
+      "url": "https://www.youtube.com/watch?v=cX3eRXa0hlU",
       "src": "yt"
     },
     {
@@ -510,6 +510,12 @@
   "awards": [
     [
       "2026",
+      "Asia Artist Awards",
+      "베스트 아티스트 (가수), Iconic Artist",
+      "won"
+    ],
+    [
+      "2026",
       "K-World Dream Awards",
       "K-World Dream Best Visual Content, K-World Dream Best Fandom",
       "won"
@@ -656,6 +662,26 @@
   },
   "videos": [
     {
+      "id": "58SBYuq6wng",
+      "title": "엔딩요정만큼 탐나는 썸네일요정 | RESCENE (리센느) ‘With’, ‘백화요란’ 음악방송 Behind",
+      "date": "2026.12.09"
+    },
+    {
+      "id": "A70Yepo5zik",
+      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #TAEHYUN 선배님@TXT_bighit",
+      "date": "2026.12.09"
+    },
+    {
+      "id": "cX3eRXa0hlU",
+      "title": "잡아먹을지도 몰라요 @plave_official",
+      "date": "2026.12.09"
+    },
+    {
+      "id": "3A3PWhhcskQ",
+      "title": "#채령 선배님에게 빠져들지 Do you? @ITZY",
+      "date": "2026.12.09"
+    },
+    {
       "id": "nZODjoaUW3Y",
       "title": "메라디오🍀☀️",
       "date": "2026.12.08"
@@ -674,26 +700,6 @@
       "id": "7fEpAXQTJQU",
       "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ 나니와단시 선배님@naniwadanshi",
       "date": "2026.12.08"
-    },
-    {
-      "id": "G8KE4M_4K1Q",
-      "title": "다 죽자 등장",
-      "date": "2026.12.07"
-    },
-    {
-      "id": "4dwVI_fg3AM",
-      "title": "고양이 귀여워하는 중",
-      "date": "2026.12.06"
-    },
-    {
-      "id": "hwnNIMlVd7M",
-      "title": "2026 AAA 🏆🖤",
-      "date": "2026.12.05"
-    },
-    {
-      "id": "YocR9Jw20n8",
-      "title": "나만 믿어",
-      "date": "2026.12.05"
     }
   ]
 }
