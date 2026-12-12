@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,6 +20,12 @@
   },
   "news": [
     {
+      "date": "2026.12.11",
+      "text": "새 영상 · 멋진 막내들 😎🕺",
+      "url": "https://www.youtube.com/watch?v=PmuWOo5T_TI",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.10",
       "text": "새 영상 · #유나 선배님과 LOVE ATTACK 💘@ITZY",
       "url": "https://www.youtube.com/watch?v=hPJZIP1EqGA",
@@ -29,12 +35,6 @@
       "date": "2026.12.09",
       "text": "새 영상 · 엔딩요정만큼 탐나는 썸네일요정 | RESCENE (리센느) ‘With’, ‘백화요란’ 음악방송 Behind",
       "url": "https://www.youtube.com/watch?v=58SBYuq6wng",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.09",
-      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #TAEHYUN 선배님@TXT_bighit",
-      "url": "https://www.youtube.com/watch?v=A70Yepo5zik",
       "src": "yt"
     },
     {
@@ -662,6 +662,11 @@
   },
   "videos": [
     {
+      "id": "PmuWOo5T_TI",
+      "title": "멋진 막내들 😎🕺",
+      "date": "2026.12.11"
+    },
+    {
       "id": "hPJZIP1EqGA",
       "title": "#유나 선배님과 LOVE ATTACK 💘@ITZY",
       "date": "2026.12.10"
@@ -694,11 +699,6 @@
     {
       "id": "KDNx-drjXfs",
       "title": "천송이가 랩을 한다 쏭쏭쏭",
-      "date": "2026.12.08"
-    },
-    {
-      "id": "Kf0VZlp7Mg4",
-      "title": "같이 한번 해볼래",
       "date": "2026.12.08"
     }
   ]
