@@ -1006,8 +1006,12 @@ $("#posts").addEventListener("click",async e=>{
   if(d){if(d.dataset.confirm!=="1"){d.dataset.confirm="1";d.textContent="한 번 더 누르면 지워져요";return}
     try{await sbFetch("posts?id=eq."+encodeURIComponent(d.dataset.del),{method:"DELETE"});await loadPosts()}catch(err){$("#formMsg").textContent="지우지 못했어요. 다시 로그인한 뒤 해 주세요."}return}
   const b=e.target.closest("[data-report]");if(!b)return;const id=b.dataset.report;
+  if(sb()&&!id.startsWith("l")){
+    const askLogin=()=>{setAuthMode("login");$("#authMsg").textContent="신고하려면 로그인하거나 회원가입해 주세요.";$("#authBox").scrollIntoView({block:"center"})};
+    if(!await token()){askLogin();return}
+    try{await sbFetch("rpc/report_post",{method:"POST",body:JSON.stringify({pid:id})})}
+    catch(err){if(err.status===401){setSession(null);askLogin()}else b.textContent="신고하지 못했어요. 다시 눌러 주세요";return}}
   const h=ls.get("rescene-reported",[]);if(!h.includes(id)){h.push(id);ls.set("rescene-reported",h)}
-  if(sb()&&!id.startsWith("l")){try{await sbFetch("rpc/report_post",{method:"POST",body:JSON.stringify({pid:id})})}catch(err){}}
   renderPosts()});
 setKind("stock");setAuthMode("login");fillItems();renderAuth();
 

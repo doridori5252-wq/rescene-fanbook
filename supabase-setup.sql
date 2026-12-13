@@ -32,19 +32,39 @@ create policy "read recent posts" on fanbook.posts
 -- 로그인한 회원만 쓰기 (작성자는 자동으로 본인)
 drop policy if exists "members can post" on fanbook.posts;
 create policy "members can post" on fanbook.posts
-  for insert to authenticated with check (user_id = auth.uid());
+  for insert to authenticated with check (user_id = (select auth.uid()));
 
 -- 본인 글만 지우기
 drop policy if exists "delete own posts" on fanbook.posts;
 create policy "delete own posts" on fanbook.posts
-  for delete to authenticated using (user_id = auth.uid());
+  for delete to authenticated using (user_id = (select auth.uid()));
 
--- 신고: 신고 수만 1 올려요
+-- 신고: 로그인한 사람만, 글 하나에 한 번만
+create table if not exists fanbook.post_reports (
+  post_id uuid not null references fanbook.posts(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (post_id, user_id)
+);
+create index if not exists post_reports_user_idx on fanbook.post_reports (user_id);
+
+-- 신고 기록은 report_post 함수만 씁니다 (정책 없음 = 직접 읽기·쓰기 불가)
+alter table fanbook.post_reports enable row level security;
+revoke all on fanbook.post_reports from anon, authenticated;
+
 create or replace function fanbook.report_post(pid uuid)
-returns void language sql security definer set search_path = fanbook as $$
-  update fanbook.posts set reports = reports + 1 where id = pid;
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'not logged in' using errcode = '28000'; end if;
+  insert into fanbook.post_reports (post_id, user_id)
+    select id, auth.uid() from fanbook.posts where id = pid
+    on conflict do nothing;
+  -- 처음 신고한 경우에만 신고 수를 올려요
+  if found then update fanbook.posts set reports = reports + 1 where id = pid; end if;
+end;
 $$;
-grant execute on function fanbook.report_post(uuid) to anon, authenticated;
+revoke all on function fanbook.report_post(uuid) from public, anon;
+grant execute on function fanbook.report_post(uuid) to authenticated;
 
 -- 회원 탈퇴: 본인 계정을 지우면 글도 함께 지워져요 (posts.user_id on delete cascade)
 create or replace function fanbook.delete_me()

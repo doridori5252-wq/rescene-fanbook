@@ -702,7 +702,7 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
 </div></footer>
 
 <script type="application/json" id="seed">{
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -723,6 +723,12 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
   },
   "news": [
     {
+      "date": "2026.12.12",
+      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #나연 선배님@TWICE",
+      "url": "https://www.youtube.com/watch?v=R04wVKEFu_I",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.11",
       "text": "새 영상 · 멋진 막내들 😎🕺",
       "url": "https://www.youtube.com/watch?v=PmuWOo5T_TI",
@@ -732,12 +738,6 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
       "date": "2026.12.10",
       "text": "새 영상 · #유나 선배님과 LOVE ATTACK 💘@ITZY",
       "url": "https://www.youtube.com/watch?v=hPJZIP1EqGA",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.09",
-      "text": "새 영상 · 엔딩요정만큼 탐나는 썸네일요정 | RESCENE (리센느) ‘With’, ‘백화요란’ 음악방송 Behind",
-      "url": "https://www.youtube.com/watch?v=58SBYuq6wng",
       "src": "yt"
     },
     {
@@ -1365,6 +1365,11 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
   },
   "videos": [
     {
+      "id": "R04wVKEFu_I",
+      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #나연 선배님@TWICE",
+      "date": "2026.12.12"
+    },
+    {
       "id": "PmuWOo5T_TI",
       "title": "멋진 막내들 😎🕺",
       "date": "2026.12.11"
@@ -1397,11 +1402,6 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
     {
       "id": "nZODjoaUW3Y",
       "title": "메라디오🍀☀️",
-      "date": "2026.12.08"
-    },
-    {
-      "id": "KDNx-drjXfs",
-      "title": "천송이가 랩을 한다 쏭쏭쏭",
       "date": "2026.12.08"
     }
   ]
@@ -1720,8 +1720,12 @@ $("#posts").addEventListener("click",async e=>{
   if(d){if(d.dataset.confirm!=="1"){d.dataset.confirm="1";d.textContent="한 번 더 누르면 지워져요";return}
     try{await sbFetch("posts?id=eq."+encodeURIComponent(d.dataset.del),{method:"DELETE"});await loadPosts()}catch(err){$("#formMsg").textContent="지우지 못했어요. 다시 로그인한 뒤 해 주세요."}return}
   const b=e.target.closest("[data-report]");if(!b)return;const id=b.dataset.report;
+  if(sb()&&!id.startsWith("l")){
+    const askLogin=()=>{setAuthMode("login");$("#authMsg").textContent="신고하려면 로그인하거나 회원가입해 주세요.";$("#authBox").scrollIntoView({block:"center"})};
+    if(!await token()){askLogin();return}
+    try{await sbFetch("rpc/report_post",{method:"POST",body:JSON.stringify({pid:id})})}
+    catch(err){if(err.status===401){setSession(null);askLogin()}else b.textContent="신고하지 못했어요. 다시 눌러 주세요";return}}
   const h=ls.get("rescene-reported",[]);if(!h.includes(id)){h.push(id);ls.set("rescene-reported",h)}
-  if(sb()&&!id.startsWith("l")){try{await sbFetch("rpc/report_post",{method:"POST",body:JSON.stringify({pid:id})})}catch(err){}}
   renderPosts()});
 setKind("stock");setAuthMode("login");fillItems();renderAuth();
 
