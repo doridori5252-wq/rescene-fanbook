@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
+      "date": "2026.12.13",
+      "text": "새 영상 · 오랜만에 까나리즈🤍🩵💜",
+      "url": "https://www.youtube.com/watch?v=lnoilhv6kTE",
+      "src": "yt"
+    },
+    {
+      "date": "2026.12.13",
+      "text": "새 영상 · Which one",
+      "url": "https://www.youtube.com/watch?v=frEVKgU4EHg",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.12",
       "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #나연 선배님@TWICE",
       "url": "https://www.youtube.com/watch?v=R04wVKEFu_I",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.11",
-      "text": "새 영상 · 멋진 막내들 😎🕺",
-      "url": "https://www.youtube.com/watch?v=PmuWOo5T_TI",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.10",
-      "text": "새 영상 · #유나 선배님과 LOVE ATTACK 💘@ITZY",
-      "url": "https://www.youtube.com/watch?v=hPJZIP1EqGA",
       "src": "yt"
     },
     {
@@ -662,6 +662,16 @@
   },
   "videos": [
     {
+      "id": "lnoilhv6kTE",
+      "title": "오랜만에 까나리즈🤍🩵💜",
+      "date": "2026.12.13"
+    },
+    {
+      "id": "frEVKgU4EHg",
+      "title": "Which one",
+      "date": "2026.12.13"
+    },
+    {
       "id": "R04wVKEFu_I",
       "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #나연 선배님@TWICE",
       "date": "2026.12.12"
@@ -690,16 +700,6 @@
       "id": "cX3eRXa0hlU",
       "title": "잡아먹을지도 몰라요 @plave_official",
       "date": "2026.12.09"
-    },
-    {
-      "id": "3A3PWhhcskQ",
-      "title": "#채령 선배님에게 빠져들지 Do you? @ITZY",
-      "date": "2026.12.09"
-    },
-    {
-      "id": "nZODjoaUW3Y",
-      "title": "메라디오🍀☀️",
-      "date": "2026.12.08"
     }
   ]
 }
