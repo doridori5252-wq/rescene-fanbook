@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
-      "date": "2026.12.13",
-      "text": "새 영상 · 오랜만에 까나리즈🤍🩵💜",
-      "url": "https://www.youtube.com/watch?v=lnoilhv6kTE",
+      "date": "2026.12.16",
+      "text": "새 영상 · 원이🤍리마인🤍리브",
+      "url": "https://www.youtube.com/watch?v=WS-DBtdcHHA",
       "src": "yt"
     },
     {
-      "date": "2026.12.13",
-      "text": "새 영상 · Which one",
-      "url": "https://www.youtube.com/watch?v=frEVKgU4EHg",
+      "date": "2026.12.16",
+      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #KIMCHAEWON 선배님@LESSERAFIM_official",
+      "url": "https://www.youtube.com/watch?v=whb-pGl6IB4",
       "src": "yt"
     },
     {
-      "date": "2026.12.12",
-      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #나연 선배님@TWICE",
-      "url": "https://www.youtube.com/watch?v=R04wVKEFu_I",
+      "date": "2026.12.16",
+      "text": "새 영상 · 다음 주가 크리스마스라고?",
+      "url": "https://www.youtube.com/watch?v=TrUHLIy1nN4",
       "src": "yt"
     },
     {
@@ -662,44 +662,44 @@
   },
   "videos": [
     {
-      "id": "lnoilhv6kTE",
-      "title": "오랜만에 까나리즈🤍🩵💜",
-      "date": "2026.12.13"
+      "id": "WS-DBtdcHHA",
+      "title": "원이🤍리마인🤍리브",
+      "date": "2026.12.16"
     },
     {
-      "id": "frEVKgU4EHg",
-      "title": "Which one",
-      "date": "2026.12.13"
+      "id": "whb-pGl6IB4",
+      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #KIMCHAEWON 선배님@LESSERAFIM_official",
+      "date": "2026.12.16"
     },
     {
-      "id": "R04wVKEFu_I",
-      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #나연 선배님@TWICE",
-      "date": "2026.12.12"
+      "id": "TrUHLIy1nN4",
+      "title": "다음 주가 크리스마스라고?",
+      "date": "2026.12.16"
     },
     {
-      "id": "PmuWOo5T_TI",
-      "title": "멋진 막내들 😎🕺",
-      "date": "2026.12.11"
+      "id": "ATkhLzmAyLw",
+      "title": "#방찬 #창빈 선배님에게 빠져들지 Do you? @StrayKids",
+      "date": "2026.12.15"
     },
     {
-      "id": "hPJZIP1EqGA",
-      "title": "#유나 선배님과 LOVE ATTACK 💘@ITZY",
-      "date": "2026.12.10"
+      "id": "SZNMOOR6khY",
+      "title": "LOVE 🫶",
+      "date": "2026.12.15"
     },
     {
-      "id": "58SBYuq6wng",
-      "title": "엔딩요정만큼 탐나는 썸네일요정 | RESCENE (리센느) ‘With’, ‘백화요란’ 음악방송 Behind",
-      "date": "2026.12.09"
+      "id": "wnMQkmE-vtk",
+      "title": "One more dance",
+      "date": "2026.12.14"
     },
     {
-      "id": "A70Yepo5zik",
-      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #TAEHYUN 선배님@TXT_bighit",
-      "date": "2026.12.09"
+      "id": "NQoQ8pE5irY",
+      "title": "똑바로 말해 어디야 🤨",
+      "date": "2026.12.14"
     },
     {
-      "id": "cX3eRXa0hlU",
-      "title": "잡아먹을지도 몰라요 @plave_official",
-      "date": "2026.12.09"
+      "id": "o3UKcFIL27s",
+      "title": "#유이 님에게 빠져들지 Do you? @Keyveatz",
+      "date": "2026.12.14"
     }
   ]
 }
