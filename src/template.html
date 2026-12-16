@@ -538,6 +538,7 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
       <form class="stack" id="resetForm" autocomplete="on">
         <h3 style="margin:0;font-size:16px">비밀번호 다시 정하기</h3>
         <p class="meta" style="margin:0">가입한 이메일로 인증번호를 보내 드려요. 메일에 적힌 번호와 새 비밀번호를 넣으면 바로 바뀌어요.</p>
+        <p class="note" style="margin:0;padding:10px 12px;border-radius:10px;background:rgba(255,170,0,.12);border:1px solid rgba(255,170,0,.4)">⚠️ 본인 이메일만 넣어 주세요. 요청은 접속 기록(IP·기기)과 함께 남고, 이메일 주인에게도 알림이 가요. 남의 계정에 반복해서 요청하면 차단되고 이용 제한·신고될 수 있어요.</p>
         <label class="fld"><span>가입한 이메일</span><input id="rEmail" name="email" type="email" autocomplete="email" spellcheck="false" required placeholder="me@example.com"></label>
         <button type="button" class="btn" id="rSend">인증번호 받기</button>
         <div class="stack" id="rStep2" hidden>
@@ -681,7 +682,7 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
       <li>수상 기록은 위키백과 영어판 'Rescene' 문서(CC BY-SA 4.0)를 매일 확인해 한국어로 옮겨 정리해요.</li>
     </ul>
     <h3>앱 정보</h3>
-    <p>리센느 팬노트 1.3.9, 소스 코드: <a href="https://github.com/doridori5252-wq/rescene-fanbook" target="_blank" rel="noopener">GitHub</a></p>
+    <p>리센느 팬노트 1.3.10, 소스 코드: <a href="https://github.com/doridori5252-wq/rescene-fanbook" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </section>
 
@@ -877,7 +878,23 @@ const sbFetch=async(path,opt={})=>sbRaw("/rest/v1/"+path,opt,await token());
 function setSession(s){session=s&&s.access_token?{access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),user:s.user}:null;
   ls.set("rescene-session",session);renderAuth()}
 const myNick=()=>session&&session.user&&((session.user.user_metadata||{}).nick||"리마인");
-function renderAuth(){const on=!!sb();$("#authBox").hidden=!on;document.body.classList.toggle("authed",!!session);
+// ---- 내가 안 한 비밀번호 찾기 요청 알림 ----
+// 누군가 내 이메일로 비밀번호 찾기를 누르면 서버에 그 시각(recovery_sent_at)이 남아요.
+// 로그인한 이 기기에서 직접 요청한 게 아니면 한 번 알려 줘요. 인증번호 없이는 비밀번호가 바뀌지 않아요.
+let resetChecked=false;
+async function checkResetAlert(){if(resetChecked||!session)return;resetChecked=true;
+  try{const u=await sbRaw("/auth/v1/user",{},await token());const at=u&&u.recovery_sent_at?Date.parse(u.recovery_sent_at):0;if(!at)return;
+    const seen=ls.get("rescene-reset-seen",0),here=ls.get("rescene-reset-here",0);
+    if(at<=seen)return;ls.set("rescene-reset-seen",at);
+    if(here&&Math.abs(at-here)<10*60*1000)return;           // 이 기기에서 직접 한 요청
+    if(Date.now()-at>7*86400*1000)return;                    // 일주일 넘은 건 넘어가요
+    const d=new Date(at),t=(d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+    if(confirm("비밀번호 찾기 요청이 있었어요\n\n"+t+"에 누군가 회원님 이메일로 비밀번호 찾기를 요청했어요.\n본인이 아니라면 메일로 온 인증번호를 절대 남에게 알려 주지 마세요. 인증번호 없이는 비밀번호가 바뀌지 않아요.\n\n걱정되면 지금 비밀번호를 바꿀까요?")){
+      const email=(session.user&&session.user.email)||"";
+      try{await sbRaw("/auth/v1/logout",{method:"POST"},await token())}catch(e){}
+      setSession(null);setAuthMode("reset");$("#rEmail").value=email;$("#rEmail").focus()}}
+  catch(e){resetChecked=false}}
+function renderAuth(){const on=!!sb();if(session)setTimeout(checkResetAlert,800);$("#authBox").hidden=!on;document.body.classList.toggle("authed",!!session);
   $("#authOut").hidden=!!session;$("#authIn").hidden=!session;if(session)$("#meNick").textContent=myNick()}
 function setAuthMode(m){$("#authBox").dataset.mode=m;document.querySelectorAll("#authSeg .seg-btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.auth===m));
   $("#aSubmit").textContent=m==="signup"?"가입하기":"로그인";$("#aPass").autocomplete=m==="signup"?"new-password":"current-password"}
@@ -908,13 +925,13 @@ $("#authForm").addEventListener("submit",async e=>{e.preventDefault();const msg=
       if(mailTypoHint($("#aEmail"),msg,email)){$("#aSubmit").disabled=false;return}
       const r=await sbRaw("/auth/v1/signup?redirect_to="+encodeURIComponent("https://doridori5252-wq.github.io/rescene-fanbook/#talk"),{method:"POST",body:JSON.stringify({email,password,data:{app:"fanbook",nick,agreed_at:new Date().toISOString(),terms:"2026-11-05",age14:true}})});
       if(r&&r.access_token){setSession(r);msg.textContent="가입했어요. 바로 글을 쓸 수 있어요."}
-      else{msg.textContent="가입 신청이 됐어요. 메일함에서 인증 링크를 누른 뒤 로그인해 주세요.";setAuthMode("login")}}
+      else{msg.textContent="가입 신청이 됐어요. 메일함에서 인증 링크를 누른 뒤 로그인해 주세요. (이미 가입한 이메일이면 메일이 오지 않아요. 로그인하거나 비밀번호 찾기를 해 주세요.)";setAuthMode("login")}}
     else{setSession(await sbRaw("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})}));msg.textContent=""}
     $("#aPass").value="";
   }catch(err){const m=String(err.message||"");
     msg.textContent=/Invalid login/i.test(m)?"이메일이나 비밀번호가 맞지 않아요. 다시 확인해 주세요."
       :/not confirmed/i.test(m)?"아직 메일 인증 전이에요. 메일함에서 인증 링크를 눌러 주세요."
-      :/already registered/i.test(m)?"이미 가입된 이메일이에요. 로그인해 주세요."
+      :/already registered/i.test(m)?(setAuthMode("login"),"가입 신청이 됐어요. 메일함에서 인증 링크를 누른 뒤 로그인해 주세요. (이미 가입한 이메일이면 메일이 오지 않아요. 로그인하거나 비밀번호 찾기를 해 주세요.)")
       :/Password/i.test(m)?"비밀번호는 6자 이상으로 정해 주세요."
       :"연결이 잘 안 돼요. 인터넷을 확인하고 다시 눌러 주세요."}
   $("#aSubmit").disabled=false;loadPosts()});
@@ -926,10 +943,11 @@ $("#rBack").addEventListener("click",()=>{$("#rStep2").hidden=true;$("#rCode").v
 $("#rSend").addEventListener("click",async()=>{const msg=$("#resetMsg"),email=$("#rEmail").value.trim();
   if(mailTypoHint($("#rEmail"),msg,email))return;
   const b=$("#rSend");b.disabled=true;recov=null;
-  try{await sbRaw("/auth/v1/recover",{method:"POST",body:JSON.stringify({email})});
+  // 서버 창구(fanbook-reset)를 거쳐요: 요청 기록 + 남의 이메일 찔러 보기·메일 폭탄 차단
+  try{ls.set("rescene-reset-here",Date.now());await sbRaw("/functions/v1/fanbook-reset",{method:"POST",body:JSON.stringify({email})});
     $("#rStep2").hidden=false;b.textContent="인증번호 다시 받기";
     msg.textContent="가입된 이메일이면 인증번호가 곧 도착해요. 메일함(안 보이면 스팸함)을 확인해 주세요.";$("#rCode").focus()}
-  catch(err){msg.textContent=err.status===429||/rate|seconds/i.test(String(err.message))?"조금 전에 보냈어요. 1분쯤 뒤에 다시 눌러 주세요."
+  catch(err){msg.textContent=err.status===429||/rate|seconds/i.test(String(err.message))?"요청이 많아요. 잠시 뒤에 다시 눌러 주세요."
     :"인증번호를 보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요."}
   b.disabled=false});
 $("#resetForm").addEventListener("submit",async e=>{e.preventDefault();const msg=$("#resetMsg");
