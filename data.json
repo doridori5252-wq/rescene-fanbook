@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
+      "date": "2026.12.17",
+      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #리즈 선배님@IVEstarship",
+      "url": "https://www.youtube.com/watch?v=k5ksIjQ3_AM",
+      "src": "yt"
+    },
+    {
+      "date": "2026.12.17",
+      "text": "새 영상 · 오랜만에 돌아온 비지보이 👩‍💻",
+      "url": "https://www.youtube.com/watch?v=Zoo6GgP7lOU",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.16",
       "text": "새 영상 · 원이🤍리마인🤍리브",
       "url": "https://www.youtube.com/watch?v=WS-DBtdcHHA",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.16",
-      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #KIMCHAEWON 선배님@LESSERAFIM_official",
-      "url": "https://www.youtube.com/watch?v=whb-pGl6IB4",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.16",
-      "text": "새 영상 · 다음 주가 크리스마스라고?",
-      "url": "https://www.youtube.com/watch?v=TrUHLIy1nN4",
       "src": "yt"
     },
     {
@@ -662,6 +662,16 @@
   },
   "videos": [
     {
+      "id": "k5ksIjQ3_AM",
+      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #리즈 선배님@IVEstarship",
+      "date": "2026.12.17"
+    },
+    {
+      "id": "Zoo6GgP7lOU",
+      "title": "오랜만에 돌아온 비지보이 👩‍💻",
+      "date": "2026.12.17"
+    },
+    {
       "id": "WS-DBtdcHHA",
       "title": "원이🤍리마인🤍리브",
       "date": "2026.12.16"
@@ -689,16 +699,6 @@
     {
       "id": "wnMQkmE-vtk",
       "title": "One more dance",
-      "date": "2026.12.14"
-    },
-    {
-      "id": "NQoQ8pE5irY",
-      "title": "똑바로 말해 어디야 🤨",
-      "date": "2026.12.14"
-    },
-    {
-      "id": "o3UKcFIL27s",
-      "title": "#유이 님에게 빠져들지 Do you? @Keyveatz",
       "date": "2026.12.14"
     }
   ]
