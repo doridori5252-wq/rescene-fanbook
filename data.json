@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,6 +20,12 @@
   },
   "news": [
     {
+      "date": "2026.12.19",
+      "text": "새 영상 · 최고 인기스타상 등장 ✨🩶",
+      "url": "https://www.youtube.com/watch?v=Jx4BKbQcZvg",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.17",
       "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #리즈 선배님@IVEstarship",
       "url": "https://www.youtube.com/watch?v=k5ksIjQ3_AM",
@@ -29,12 +35,6 @@
       "date": "2026.12.17",
       "text": "새 영상 · 오랜만에 돌아온 비지보이 👩‍💻",
       "url": "https://www.youtube.com/watch?v=Zoo6GgP7lOU",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.16",
-      "text": "새 영상 · 원이🤍리마인🤍리브",
-      "url": "https://www.youtube.com/watch?v=WS-DBtdcHHA",
       "src": "yt"
     },
     {
@@ -662,6 +662,11 @@
   },
   "videos": [
     {
+      "id": "Jx4BKbQcZvg",
+      "title": "최고 인기스타상 등장 ✨🩶",
+      "date": "2026.12.19"
+    },
+    {
       "id": "k5ksIjQ3_AM",
       "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #리즈 선배님@IVEstarship",
       "date": "2026.12.17"
@@ -695,11 +700,6 @@
       "id": "SZNMOOR6khY",
       "title": "LOVE 🫶",
       "date": "2026.12.15"
-    },
-    {
-      "id": "wnMQkmE-vtk",
-      "title": "One more dance",
-      "date": "2026.12.14"
     }
   ]
 }
