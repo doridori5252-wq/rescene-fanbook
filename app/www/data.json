@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
+      "date": "2026.12.20",
+      "text": "새 영상 · RESCENE (리센느) 'PULSE' Album Live",
+      "url": "https://www.youtube.com/watch?v=Hi0kFhZi3xE",
+      "src": "yt"
+    },
+    {
+      "date": "2026.12.20",
+      "text": "새 영상 · 1000 🩷",
+      "url": "https://www.youtube.com/watch?v=19-5vVUSgOQ",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.19",
       "text": "새 영상 · 최고 인기스타상 등장 ✨🩶",
       "url": "https://www.youtube.com/watch?v=Jx4BKbQcZvg",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.17",
-      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #리즈 선배님@IVEstarship",
-      "url": "https://www.youtube.com/watch?v=k5ksIjQ3_AM",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.17",
-      "text": "새 영상 · 오랜만에 돌아온 비지보이 👩‍💻",
-      "url": "https://www.youtube.com/watch?v=Zoo6GgP7lOU",
       "src": "yt"
     },
     {
@@ -662,6 +662,16 @@
   },
   "videos": [
     {
+      "id": "Hi0kFhZi3xE",
+      "title": "RESCENE (리센느) 'PULSE' Album Live",
+      "date": "2026.12.20"
+    },
+    {
+      "id": "19-5vVUSgOQ",
+      "title": "1000 🩷",
+      "date": "2026.12.20"
+    },
+    {
       "id": "Jx4BKbQcZvg",
       "title": "최고 인기스타상 등장 ✨🩶",
       "date": "2026.12.19"
@@ -690,16 +700,6 @@
       "id": "TrUHLIy1nN4",
       "title": "다음 주가 크리스마스라고?",
       "date": "2026.12.16"
-    },
-    {
-      "id": "ATkhLzmAyLw",
-      "title": "#방찬 #창빈 선배님에게 빠져들지 Do you? @StrayKids",
-      "date": "2026.12.15"
-    },
-    {
-      "id": "SZNMOOR6khY",
-      "title": "LOVE 🫶",
-      "date": "2026.12.15"
     }
   ]
 }
