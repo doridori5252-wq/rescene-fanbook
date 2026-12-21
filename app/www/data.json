@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,6 +20,12 @@
   },
   "news": [
     {
+      "date": "2026.12.21",
+      "text": "새 영상 · 1001💝",
+      "url": "https://www.youtube.com/watch?v=chZQG5Uw4iA",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.20",
       "text": "새 영상 · RESCENE (리센느) 'PULSE' Album Live",
       "url": "https://www.youtube.com/watch?v=Hi0kFhZi3xE",
@@ -29,12 +35,6 @@
       "date": "2026.12.20",
       "text": "새 영상 · 1000 🩷",
       "url": "https://www.youtube.com/watch?v=19-5vVUSgOQ",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.19",
-      "text": "새 영상 · 최고 인기스타상 등장 ✨🩶",
-      "url": "https://www.youtube.com/watch?v=Jx4BKbQcZvg",
       "src": "yt"
     },
     {
@@ -662,6 +662,11 @@
   },
   "videos": [
     {
+      "id": "chZQG5Uw4iA",
+      "title": "1001💝",
+      "date": "2026.12.21"
+    },
+    {
       "id": "Hi0kFhZi3xE",
       "title": "RESCENE (리센느) 'PULSE' Album Live",
       "date": "2026.12.20"
@@ -694,11 +699,6 @@
     {
       "id": "whb-pGl6IB4",
       "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #KIMCHAEWON 선배님@LESSERAFIM_official",
-      "date": "2026.12.16"
-    },
-    {
-      "id": "TrUHLIy1nN4",
-      "title": "다음 주가 크리스마스라고?",
       "date": "2026.12.16"
     }
   ]
