@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
-      "date": "2026.12.21",
-      "text": "새 영상 · 1001💝",
-      "url": "https://www.youtube.com/watch?v=chZQG5Uw4iA",
+      "date": "2026.12.23",
+      "text": "새 영상 · RESCENE (리센느) 2026 KGMA Behind",
+      "url": "https://www.youtube.com/watch?v=DoXIBnYtsJs",
       "src": "yt"
     },
     {
-      "date": "2026.12.20",
-      "text": "새 영상 · RESCENE (리센느) 'PULSE' Album Live",
-      "url": "https://www.youtube.com/watch?v=Hi0kFhZi3xE",
+      "date": "2026.12.23",
+      "text": "새 영상 · D-2 🎄",
+      "url": "https://www.youtube.com/watch?v=1WYw1CKocoM",
       "src": "yt"
     },
     {
-      "date": "2026.12.20",
-      "text": "새 영상 · 1000 🩷",
-      "url": "https://www.youtube.com/watch?v=19-5vVUSgOQ",
+      "date": "2026.12.23",
+      "text": "새 영상 · All I want for Christmas is…You 💚",
+      "url": "https://www.youtube.com/watch?v=4tA-fY4EyNw",
       "src": "yt"
     },
     {
@@ -662,6 +662,26 @@
   },
   "videos": [
     {
+      "id": "DoXIBnYtsJs",
+      "title": "RESCENE (리센느) 2026 KGMA Behind",
+      "date": "2026.12.23"
+    },
+    {
+      "id": "1WYw1CKocoM",
+      "title": "D-2 🎄",
+      "date": "2026.12.23"
+    },
+    {
+      "id": "4tA-fY4EyNw",
+      "title": "All I want for Christmas is…You 💚",
+      "date": "2026.12.23"
+    },
+    {
+      "id": "fb4xQkiElhs",
+      "title": "레미니와 함께 기다리는 크리스마스 🔔",
+      "date": "2026.12.23"
+    },
+    {
       "id": "chZQG5Uw4iA",
       "title": "1001💝",
       "date": "2026.12.21"
@@ -680,26 +700,6 @@
       "id": "Jx4BKbQcZvg",
       "title": "최고 인기스타상 등장 ✨🩶",
       "date": "2026.12.19"
-    },
-    {
-      "id": "k5ksIjQ3_AM",
-      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #리즈 선배님@IVEstarship",
-      "date": "2026.12.17"
-    },
-    {
-      "id": "Zoo6GgP7lOU",
-      "title": "오랜만에 돌아온 비지보이 👩‍💻",
-      "date": "2026.12.17"
-    },
-    {
-      "id": "WS-DBtdcHHA",
-      "title": "원이🤍리마인🤍리브",
-      "date": "2026.12.16"
-    },
-    {
-      "id": "whb-pGl6IB4",
-      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #KIMCHAEWON 선배님@LESSERAFIM_official",
-      "date": "2026.12.16"
     }
   ]
 }
