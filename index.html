@@ -692,7 +692,7 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
       <li>수상 기록은 위키백과 영어판 'Rescene' 문서(CC BY-SA 4.0)를 매일 확인해 한국어로 옮겨 정리해요.</li>
     </ul>
     <h3>앱 정보</h3>
-    <p>리센느 팬노트 1.3.10, 소스 코드: <a href="https://github.com/doridori5252-wq/rescene-fanbook" target="_blank" rel="noopener">GitHub</a></p>
+    <p>리센느 팬노트 1.3.11, 소스 코드: <a href="https://github.com/doridori5252-wq/rescene-fanbook" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </section>
 
@@ -1773,7 +1773,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-font]");if
   const s=$("#fontState");if(s)s.textContent=v==="yes"?"지금: Google 글꼴 사용 중":"지금: 기본 글꼴 사용 중"});
 
 const tabs=["home","members","music","cu","talk","awards","privacy","terms","about"];
-function route(){let h=location.hash.slice(1);if(h==="bread")h="cu";const cur=tabs.includes(h)?h:"home";document.body.dataset.tab=cur;
+// 구글 플레이 공식 별점 창: 서로 다른 날 세 번째 방문에서 탭을 옮길 때 한 번, 120일 안에는 다시 묻지 않아요 (앱에서만, 띄울지는 구글이 정해요)
+function askReview(now=new Date()){if(!window.PlayReview)return false;const s=ls.get("store-review",{}),day=now.toDateString();
+  if(s.day!==day){s.day=day;s.n=Math.min((s.n||0)+1,3)}
+  const ask=s.n>=3&&!(s.at&&now.getTime()-s.at<120*864e5);if(ask)s.at=now.getTime();
+  if(!ls.set("store-review",s))return false;if(ask)setTimeout(()=>window.PlayReview.ask().catch(()=>{}),700);return ask}
+function route(){let h=location.hash.slice(1);if(h==="bread")h="cu";const cur=tabs.includes(h)?h:"home";if(document.body.dataset.tab&&document.body.dataset.tab!==cur)askReview();document.body.dataset.tab=cur;
   document.querySelectorAll("[data-sec]").forEach(s=>s.hidden=s.dataset.sec!==cur);
   document.querySelectorAll("nav.tabs [data-tab]").forEach(a=>a.dataset.tab===cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   clearInterval(TALK.timer);if(cur==="talk"){loadPosts();TALK.timer=setInterval(()=>{if(!document.hidden)loadPosts()},30000)}}

@@ -1,0 +1,2 @@
+{ "name": "cordova-plugin-play-review", "version": "1.0.0", "description": "Google Play in-app review", "license": "MIT",
+  "cordova": { "id": "cordova-plugin-play-review", "platforms": ["android"] } }

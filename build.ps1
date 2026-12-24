@@ -23,7 +23,8 @@ $head = @"
 $tail = "`n</body>`n</html>`n"
 [IO.File]::WriteAllText("$root\index.html", $head.Replace("ICON","app/res/icon.png") + $body + $tail, $u)
 New-Item -ItemType Directory -Force "$root\app\www" | Out-Null
-[IO.File]::WriteAllText("$root\app\www\index.html", $head.Replace("ICON","icon.png") + $body + $tail, $u)
+# 앱판만 cordova.js 를 부른다 (별점 창 플러그인)
+[IO.File]::WriteAllText("$root\app\www\index.html", $head.Replace("ICON","icon.png").Replace("</head>",'<script src="cordova.js"></script>' + "`n</head>") + $body + $tail, $u)
 Copy-Item "$root\app\res\icon.png" "$root\app\www\icon.png" -Force
 Copy-Item "$root\data.json" "$root\app\www\data.json" -Force
 New-Item -ItemType Directory -Force "$root\app\www\img" | Out-Null

@@ -5,12 +5,15 @@
   "private": true,
   "devDependencies": {
     "cordova": "^12.0.0",
-    "cordova-android": "^15.0.0"
+    "cordova-android": "^15.0.0",
+    "cordova-plugin-play-review": "file:local-plugins/cordova-plugin-play-review"
   },
   "cordova": {
     "platforms": [
       "android"
     ],
-    "plugins": {}
+    "plugins": {
+      "cordova-plugin-play-review": {}
+    }
   }
 }

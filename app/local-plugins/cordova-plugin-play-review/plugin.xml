@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin id="cordova-plugin-play-review" version="1.0.0" xmlns="http://apache.org/cordova/ns/plugins/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>PlayReview</name>
+    <js-module src="www/review.js" name="review"><clobbers target="PlayReview" /></js-module>
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="PlayReview"><param name="android-package" value="com.ondam.review.PlayReview" /></feature>
+        </config-file>
+        <framework src="com.google.android.play:review:2.0.2" />
+        <source-file src="src/PlayReview.java" target-dir="src/com/ondam/review" />
+    </platform>
+</plugin>
