@@ -1703,11 +1703,18 @@ function ago(iso){const s=(Date.now()-new Date(iso).getTime())/1000;
 function fillItems(){const opts=[...D.breads.map(b=>[b.name,b.m+" 빵"]),...(D.lunches||[]).map(b=>[b.name,"원이 도시락"])];
   $("#fItem").innerHTML=opts.map(([n,g])=>`<option value="${esc(n)}">${esc(n)} (${esc(g)})</option>`).join("");
   const q=$("#qItem").value;$("#qItem").innerHTML=`<option value="">모든 상품</option>`+opts.map(([n])=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");$("#qItem").value=q}
+const LOAD_FAIL="글을 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 뒤에 다시 열어 주세요.";
+// 소통 탭을 켜 둔 채 5분 동안 만지지 않으면 새 글 확인을 쉬고, 다시 만지면 바로 확인해요 (밤새 켜 둔 기기가 계속 받아오던 것을 막음)
+const IDLE=5*60*1000;let touchedAt=Date.now();
+const talkIdle=()=>document.hidden||Date.now()-touchedAt>=IDLE;
+const touched=()=>{if(document.hidden)return;const was=Date.now()-touchedAt>=IDLE;touchedAt=Date.now();if(was&&document.body.dataset.tab==="talk")loadPosts()};
+["pointerdown","keydown","scroll"].forEach(t=>addEventListener(t,touched,{passive:true}));document.addEventListener("visibilitychange",touched);
 async function loadPosts(){renderAuth();
   if(!sb()){$("#talkMode").hidden=false;TALK.posts=ls.get("rescene-posts",[]);renderPosts();return}
   $("#talkMode").hidden=true;
-  try{TALK.posts=await sbFetch("posts?select=id,kind,item,status,area,store,body,nick,created_at&order=created_at.desc&limit=200")||[];TALK.mine=await myPostIds()}
-  catch(e){$("#formMsg").textContent="글을 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 뒤에 다시 열어 주세요."}
+  try{TALK.posts=await sbFetch("posts?select=id,kind,item,status,area,store,body,nick,created_at&order=created_at.desc&limit=200")||[];TALK.mine=await myPostIds();
+    if($("#formMsg").textContent===LOAD_FAIL)$("#formMsg").textContent=""}
+  catch(e){$("#formMsg").textContent=LOAD_FAIL}
   renderPosts()}
 // 내 글 번호만 받아요. 서버에 my_post_ids 가 아직 없으면(404) 내 번호로 걸러서 받아요
 async function myPostIds(){const me=session&&session.user&&session.user.id;
@@ -1781,7 +1788,7 @@ function askReview(now=new Date()){if(!window.PlayReview)return false;const s=ls
 function route(){let h=location.hash.slice(1);if(h==="bread")h="cu";const cur=tabs.includes(h)?h:"home";if(document.body.dataset.tab&&document.body.dataset.tab!==cur)askReview();document.body.dataset.tab=cur;
   document.querySelectorAll("[data-sec]").forEach(s=>s.hidden=s.dataset.sec!==cur);
   document.querySelectorAll("nav.tabs [data-tab]").forEach(a=>a.dataset.tab===cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  clearInterval(TALK.timer);if(cur==="talk"){loadPosts();TALK.timer=setInterval(()=>{if(!document.hidden)loadPosts()},30000)}}
+  clearInterval(TALK.timer);if(cur==="talk"){loadPosts();TALK.timer=setInterval(()=>{if(!talkIdle())loadPosts()},30000)}}
 addEventListener("hashchange",()=>{route();const t=jumpTo&&document.getElementById("m-"+jumpTo);jumpTo=null;
   if(t&&document.body.dataset.tab==="members")t.scrollIntoView({block:"start"});else scrollTo({top:0})});
 
