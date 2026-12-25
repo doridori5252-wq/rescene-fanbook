@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
-      "date": "2026.12.24",
-      "text": "새 영상 · Break it down 🧑‍🎄",
-      "url": "https://www.youtube.com/watch?v=dmSJthxsIX0",
+      "date": "2026.12.25",
+      "text": "새 영상 · Merry Christmas REMINE🎄☃️",
+      "url": "https://www.youtube.com/watch?v=_Mn-LZbz9X8",
       "src": "yt"
     },
     {
-      "date": "2026.12.23",
-      "text": "새 영상 · RESCENE (리센느) 2026 KGMA Behind",
-      "url": "https://www.youtube.com/watch?v=DoXIBnYtsJs",
+      "date": "2026.12.25",
+      "text": "새 영상 · Perfect 리센느 등장 🖤",
+      "url": "https://www.youtube.com/watch?v=kIgkmCKHPn0",
       "src": "yt"
     },
     {
-      "date": "2026.12.23",
-      "text": "새 영상 · D-2 🎄",
-      "url": "https://www.youtube.com/watch?v=1WYw1CKocoM",
+      "date": "2026.12.25",
+      "text": "새 영상 · 산타 할아버지 안 오시면 흥입니다 😤",
+      "url": "https://www.youtube.com/watch?v=ByvEqpObShk",
       "src": "yt"
     },
     {
@@ -662,6 +662,26 @@
   },
   "videos": [
     {
+      "id": "_Mn-LZbz9X8",
+      "title": "Merry Christmas REMINE🎄☃️",
+      "date": "2026.12.25"
+    },
+    {
+      "id": "kIgkmCKHPn0",
+      "title": "Perfect 리센느 등장 🖤",
+      "date": "2026.12.25"
+    },
+    {
+      "id": "ByvEqpObShk",
+      "title": "산타 할아버지 안 오시면 흥입니다 😤",
+      "date": "2026.12.25"
+    },
+    {
+      "id": "1lplrn-CZW4",
+      "title": "[Special Clip] RESCENE (리센느) 2026 크리스마스 인사ㅣChristmas Message 💌",
+      "date": "2026.12.25"
+    },
+    {
       "id": "dmSJthxsIX0",
       "title": "Break it down 🧑‍🎄",
       "date": "2026.12.24"
@@ -680,26 +700,6 @@
       "id": "4tA-fY4EyNw",
       "title": "All I want for Christmas is…You 💚",
       "date": "2026.12.23"
-    },
-    {
-      "id": "fb4xQkiElhs",
-      "title": "레미니와 함께 기다리는 크리스마스 🔔",
-      "date": "2026.12.23"
-    },
-    {
-      "id": "chZQG5Uw4iA",
-      "title": "1001💝",
-      "date": "2026.12.21"
-    },
-    {
-      "id": "Hi0kFhZi3xE",
-      "title": "RESCENE (리센느) 'PULSE' Album Live",
-      "date": "2026.12.20"
-    },
-    {
-      "id": "19-5vVUSgOQ",
-      "title": "1000 🩷",
-      "date": "2026.12.20"
     }
   ]
 }
