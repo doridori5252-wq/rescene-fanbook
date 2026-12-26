@@ -24,10 +24,15 @@ alter table fanbook.posts enable row level security;
 grant select on fanbook.posts to anon, authenticated;
 grant insert (kind,item,status,area,store,body,nick), delete on fanbook.posts to authenticated;
 
--- 누구나 읽기: 신고 3번 미만, 최근 7일 글
+-- 누구나 읽기: 신고 3번 미만인 글 (기간 제한 없음)
 drop policy if exists "read recent posts" on fanbook.posts;
 create policy "read recent posts" on fanbook.posts
-  for select using (reports < 3 and created_at > now() - interval '7 days');
+  for select using (reports < 3);
+
+-- 내 글은 언제나 나에게 보임
+drop policy if exists "read own posts" on fanbook.posts;
+create policy "read own posts" on fanbook.posts
+  for select to authenticated using (user_id = (select auth.uid()));
 
 -- 로그인한 회원만 쓰기 (작성자는 자동으로 본인)
 drop policy if exists "members can post" on fanbook.posts;
