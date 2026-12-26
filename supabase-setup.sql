@@ -21,13 +21,19 @@ create table if not exists fanbook.posts (
 create index if not exists posts_created_idx on fanbook.posts (created_at desc);
 
 alter table fanbook.posts enable row level security;
-grant select on fanbook.posts to anon, authenticated;
+revoke select on fanbook.posts from anon, authenticated;
+grant select (id, created_at, kind, item, status, area, store, body, nick) on fanbook.posts to anon, authenticated;
 grant insert (kind,item,status,area,store,body,nick), delete on fanbook.posts to authenticated;
 
 -- 누구나 읽기: 신고 3번 미만인 글 (기간 제한 없음)
-drop policy if exists "read recent posts" on fanbook.posts;
-create policy "read recent posts" on fanbook.posts
-  for select using (reports < 3);
+-- 이미 규칙이 있는 서버에서는 건드리지 않는다: 운영 서버의 규칙에는 2026-12-26 이전에 가려진 글을
+-- 다시 공개하지 않는 기준 시각이 들어 있다 (supabase/migrations/20261226000000_fanbook_keep_posts.sql)
+do $$ begin
+  if not exists (select 1 from pg_policies
+      where schemaname = 'fanbook' and tablename = 'posts' and policyname = 'read recent posts') then
+    create policy "read recent posts" on fanbook.posts for select using (reports < 3);
+  end if;
+end $$;
 
 -- 내 글은 언제나 나에게 보임
 drop policy if exists "read own posts" on fanbook.posts;
