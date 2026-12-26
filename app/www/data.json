@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
+      "date": "2026.12.26",
+      "text": "새 영상 · #최정은 님에게 빠져들지 Do you? @izna_offcl",
+      "url": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
+      "src": "yt"
+    },
+    {
+      "date": "2026.12.26",
+      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #설윤 선배님@NMIXXOfficial",
+      "url": "https://www.youtube.com/watch?v=nUlWL5vxqhY",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.25",
       "text": "새 영상 · Merry Christmas REMINE🎄☃️",
       "url": "https://www.youtube.com/watch?v=_Mn-LZbz9X8",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.25",
-      "text": "새 영상 · Perfect 리센느 등장 🖤",
-      "url": "https://www.youtube.com/watch?v=kIgkmCKHPn0",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.25",
-      "text": "새 영상 · 산타 할아버지 안 오시면 흥입니다 😤",
-      "url": "https://www.youtube.com/watch?v=ByvEqpObShk",
       "src": "yt"
     },
     {
@@ -662,6 +662,16 @@
   },
   "videos": [
     {
+      "id": "BJYMiM8J7eM",
+      "title": "#최정은 님에게 빠져들지 Do you? @izna_offcl",
+      "date": "2026.12.26"
+    },
+    {
+      "id": "nUlWL5vxqhY",
+      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #설윤 선배님@NMIXXOfficial",
+      "date": "2026.12.26"
+    },
+    {
       "id": "_Mn-LZbz9X8",
       "title": "Merry Christmas REMINE🎄☃️",
       "date": "2026.12.25"
@@ -689,16 +699,6 @@
     {
       "id": "DoXIBnYtsJs",
       "title": "RESCENE (리센느) 2026 KGMA Behind",
-      "date": "2026.12.23"
-    },
-    {
-      "id": "1WYw1CKocoM",
-      "title": "D-2 🎄",
-      "date": "2026.12.23"
-    },
-    {
-      "id": "4tA-fY4EyNw",
-      "title": "All I want for Christmas is…You 💚",
       "date": "2026.12.23"
     }
   ]
