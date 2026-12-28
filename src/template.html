@@ -199,6 +199,7 @@ section{display:grid;gap:14px}
 body[data-kind="chat"] .stock-only{display:none}
 .pcu{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:14px 16px}
 .pcu b{display:block;font-size:15px}
+.kobi-steps{margin:0 0 12px;padding-left:20px;display:grid;gap:10px}.kobi-steps b{display:block;font-size:15px}
 .kobi-ico{width:42px;height:42px;border-radius:var(--r-ctl);display:block}
 .pcu-ico{width:42px;height:42px;border-radius:var(--r-ctl);display:grid;place-items:center;background:var(--cu);color:var(--on-pen);font-weight:700;font-size:14px}
 #authBox .signup-only{display:none}
@@ -438,9 +439,14 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
   </a>
 
   <a class="sheet quick press" href="#cu">
-    <div class="sec-head"><span class="meta">CU 리센느 빵과 도시락</span><span class="go">보러 가기</span></div>
+    <div class="sec-head"><span class="meta">CU 리센느 빵, 호빵, 도시락</span><span class="go">보러 가기</span></div>
     <h3>빵 포토카드 <span id="homePc">0</span> / 27종</h3>
     <div class="bar" aria-hidden="true"><i id="homeBar"></i></div>
+  </a>
+
+  <a class="sheet quick press" id="homeKobi" href="#apps">
+    <div class="sec-head"><span class="meta">팬노트와 코비가 함께해요</span><span class="go">방법 보기</span></div>
+    <h3>내 호빵 후기, 짧은 영상으로 남기기</h3>
   </a>
 
   <div class="stat-row" id="stats"></div>
@@ -465,7 +471,20 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
 </section>
 
 <section data-sec="cu" hidden>
-  <div class="page-head"><h2>CU 콜라보</h2><p class="lede">CU 전속 모델 리센느와 함께 만든 빵과 도시락이에요. 재고는 포켓CU 앱에서 확인할 수 있어요.</p></div>
+  <div class="page-head"><h2>CU 콜라보</h2><p class="lede">CU 전속 모델 리센느와 함께 만든 빵, 호빵, 도시락이에요. 재고는 포켓CU 앱에서 확인할 수 있어요.</p></div>
+
+  <div id="hoppangBox" hidden>
+  <div class="subhead"><h3>호빵 <span id="hopN">3</span>종</h3><span class="meta">BAKE 405, 데뷔 1000일 기념</span></div>
+  <div class="sheet stack">
+    <div class="row"><h3>내 호빵 띠부씰</h3><span class="meta" id="hsLabel">30종 중 1장 랜덤</span></div>
+    <div class="counter">
+      <button type="button" id="hsMinus" aria-label="호빵 띠부씰 한 장 빼기">−</button>
+      <div style="flex:1"><span class="big-num" id="hsNum">0</span><span class="meta" id="hsMax"> / 30종</span><div class="bar" style="margin-top:8px" aria-hidden="true"><i id="hsBar"></i></div></div>
+      <button type="button" id="hsPlus" aria-label="호빵 띠부씰 한 장 더하기">+</button>
+    </div>
+  </div>
+  <div class="goods" id="hopList"></div>
+  </div>
 
   <div class="subhead"><h3>빵 5종</h3><span class="meta">BAKE 405, 개당 2,500원</span></div>
   <div class="sheet stack">
@@ -602,13 +621,22 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
 </section>
 
 <section data-sec="apps" hidden>
-  <div class="page-head"><h2>앱 더보기</h2><p class="lede">팬노트 개발자가 만든 다른 앱이에요.</p></div>
+  <div class="page-head"><h2>팬노트와 코비</h2><p class="lede">팬노트에 기록하고, 내가 찍은 영상은 코비에 남겨요. 두 앱은 같은 개발자가 만들어요.</p></div>
+  <div class="sheet">
+    <div class="sec-head" style="margin-bottom:10px"><h3>이렇게 해 보세요</h3></div>
+    <ol class="kobi-steps">
+      <li><b>팬노트에 체크</b><span class="meta">먹어 본 호빵과 빵, 모은 띠부씰을 적어요.</span></li>
+      <li><b>짧게 찍기</b><span class="meta">먹는 모습, 띠부씰 뽑는 순간을 내 폰으로 찍어요.</span></li>
+      <li><b>코비에 올리기</b><span class="meta">자막과 효과를 넣어 올리고 다른 사람 영상도 봐요.</span></li>
+    </ol>
+    <a class="go" href="#cu">호빵과 빵 체크하러 가기</a>
+  </div>
   <a class="sheet pcu press" id="kobiCard" href="https://play.google.com/store/apps/details?id=com.psm.loop" target="_blank" rel="noopener">
     <img class="kobi-ico" src="img/kobi.jpg" alt="" width="42" height="42" loading="lazy">
     <span><b>코비: 짧은 영상 앱</b><span class="meta">내가 직접 찍은 영상을 올리고 볼 수 있어요. 만 19세 이상만 가입할 수 있어요.</span></span>
     <span class="go">스토어</span>
   </a>
-  <p class="note">코비는 광고와 인앱 구매가 있는 별도 앱이에요. 리센느, 소속사와 관계없어요.</p>
+  <p class="note">코비는 광고와 인앱 구매가 있는 별도 앱이에요. 두 앱 모두 리센느, 소속사, CU와 관계없는 비공식 앱이에요. 방송, 공연, 뮤직비디오 화면이나 음원은 올리지 말고 직접 찍은 영상만 올려 주세요.</p>
 </section>
 
 <section data-sec="privacy" hidden class="doc">
@@ -673,7 +701,7 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
     <h3>정보 출처</h3>
     <ul class="doc-list">
       <li>위키백과 'Rescene' 문서 (멤버, 앨범, 수상, 홍보대사)</li>
-      <li>연합뉴스, 아이뉴스24, 헤럴드경제 보도 (CU 빵·도시락)</li>
+      <li>연합뉴스, 아이뉴스24, 헤럴드경제 보도 (CU 빵·도시락), 지디넷코리아, 콕스뉴스 보도 (CU 호빵)</li>
       <li>YTN 스타, 다음 뉴스 보도 (거제 야호 밈)</li>
       <li>나무위키 'RESCENE/여담' (멤버 명대사, 별명)</li>
       <li>헤럴드경제, 스포츠경향, 더팩트 보도 (야호 밈 확산, BTS 참여)</li>
@@ -693,7 +721,7 @@ footer .wrap{padding-block:8px 28px;display:grid;gap:6px;font-size:12.5px;color:
       <li>수상 기록은 위키백과 영어판 'Rescene' 문서(CC BY-SA 4.0)를 매일 확인해 한국어로 옮겨 정리해요.</li>
     </ul>
     <h3>앱 정보</h3>
-    <p>리센느 팬노트 1.3.13, 소스 코드: <a href="https://github.com/doridori5252-wq/rescene-fanbook" target="_blank" rel="noopener">GitHub</a></p>
+    <p>리센느 팬노트 1.3.14, 소스 코드: <a href="https://github.com/doridori5252-wq/rescene-fanbook" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </section>
 
@@ -852,6 +880,8 @@ function goodCard(b,label){const on=!!(store.ate&&store.ate[b.id]);return`
     <div class="row"><span class="meta">${esc(b.reserve||"2,500원")}</span><button type="button" class="toggle" data-b="${b.id}" aria-pressed="${on}">${on?"먹어봤어요 ✓":label}</button></div>
   </article>`}
 function renderGoods(){
+  const hop=D.hoppang||[];$("#hoppangBox").hidden=!hop.length;$("#hopN").textContent=hop.length;
+  $("#hopList").innerHTML=hop.map(b=>goodCard(b,"먹어봤어요")).join("");
   $("#breadList").innerHTML=D.breads.map(b=>goodCard(b,"먹어봤어요")).join("");
   $("#lunchList").innerHTML=(D.lunches||[]).map(b=>goodCard(b,"먹어봤어요")).join("");
 }
@@ -859,9 +889,12 @@ document.querySelector('[data-sec="cu"]').addEventListener("click",e=>{const t=e
 const fill=(el,r)=>{el.style.width="100%";el.style.transform=`scaleX(${Math.max(0,Math.min(1,r))})`};
 function renderPc(){const n=store.pc||0,max=D.lunchCards||15,l=Math.min(store.lc||0,max);
   $("#pcNum").textContent=n;fill($("#pcBar"),n/27);$("#homePc").textContent=n;fill($("#homeBar"),n/27);
-  $("#lcNum").textContent=l;fill($("#lcBar"),l/max);$("#lcMax").textContent=" / "+max+"종";$("#lunchCardsLabel").textContent=max+"종 중 1장 랜덤"}
+  $("#lcNum").textContent=l;fill($("#lcBar"),l/max);$("#lcMax").textContent=" / "+max+"종";$("#lunchCardsLabel").textContent=max+"종 중 1장 랜덤";
+  const sm=D.hoppangSeals||30,h=Math.min(store.hs||0,sm);
+  $("#hsNum").textContent=h;fill($("#hsBar"),h/sm);$("#hsMax").textContent=" / "+sm+"종";$("#hsLabel").textContent=sm+"종 중 1장 랜덤"}
 const bump=(k,dv,max)=>{store[k]=Math.max(0,Math.min(max,(store[k]||0)+dv));ls.set("rescene-fanbook",store);renderPc()};
 $("#pcPlus").onclick=()=>bump("pc",1,27);$("#pcMinus").onclick=()=>bump("pc",-1,27);
+$("#hsPlus").onclick=()=>bump("hs",1,D.hoppangSeals||30);$("#hsMinus").onclick=()=>bump("hs",-1,D.hoppangSeals||30);
 $("#lcPlus").onclick=()=>bump("lc",1,D.lunchCards||15);$("#lcMinus").onclick=()=>bump("lc",-1,D.lunchCards||15);
 
 // ---- 소통창 ----
@@ -991,7 +1024,7 @@ $("#withdraw").addEventListener("click",async e=>{const b=e.target,m=$("#withdra
   catch(err){m.textContent="탈퇴하지 못했어요. 다시 로그인한 뒤 해 보거나, 운영자와 출처 페이지의 문의처로 삭제를 요청해 주세요."}
   b.disabled=false;b.dataset.confirm="";b.textContent="회원 탈퇴"});
 // 앱 더보기: 코비는 안드로이드 앱만 있어서 아이폰에서는 숨긴다
-if(/iPhone|iPad|iPod/i.test(navigator.userAgent))$("#appsLink").hidden=true;
+if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){$("#appsLink").hidden=true;$("#homeKobi").hidden=true}
 // 포켓CU 열기: 안드로이드는 앱을 바로 열고(없으면 스토어), 아이폰은 앱스토어로
 (function(){const ua=navigator.userAgent,play="https://play.google.com/store/apps/details?id=com.bgfcu.membership";
   const href=/Android/i.test(ua)?"intent://#Intent;package=com.bgfcu.membership;S.browser_fallback_url="+encodeURIComponent(play)+";end"
@@ -999,7 +1032,7 @@ if(/iPhone|iPad|iPod/i.test(navigator.userAgent))$("#appsLink").hidden=true;
   document.querySelectorAll("[data-pcu]").forEach(a=>{a.href=href;a.target="_blank";a.rel="noopener"})})();
 function ago(iso){const s=(Date.now()-new Date(iso).getTime())/1000;
   if(s<60)return"방금";if(s<3600)return Math.floor(s/60)+"분 전";if(s<86400)return Math.floor(s/3600)+"시간 전";return Math.floor(s/86400)+"일 전"}
-function fillItems(){const opts=[...D.breads.map(b=>[b.name,b.m+" 빵"]),...(D.lunches||[]).map(b=>[b.name,"원이 도시락"])];
+function fillItems(){const opts=[...(D.hoppang||[]).map(b=>[b.name,"호빵"]),...D.breads.map(b=>[b.name,b.m+" 빵"]),...(D.lunches||[]).map(b=>[b.name,"원이 도시락"])];
   $("#fItem").innerHTML=opts.map(([n,g])=>`<option value="${esc(n)}">${esc(n)} (${esc(g)})</option>`).join("");
   const q=$("#qItem").value;$("#qItem").innerHTML=`<option value="">모든 상품</option>`+opts.map(([n])=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");$("#qItem").value=q}
 const LOAD_FAIL="글을 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 뒤에 다시 열어 주세요.";
