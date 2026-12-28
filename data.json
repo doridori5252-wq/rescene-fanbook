@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,6 +20,12 @@
   },
   "news": [
     {
+      "date": "2026.12.28",
+      "text": "새 영상 · Love me",
+      "url": "https://www.youtube.com/watch?v=RXgOQAHKSKY",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.27",
       "text": "새 영상 · #마키 선배님에게 빠져들지 Do you? @andTEAM_official",
       "url": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
@@ -29,12 +35,6 @@
       "date": "2026.12.27",
       "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #마이 님@izna_offcl",
       "url": "https://www.youtube.com/watch?v=M_1Qd2sozoE",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.26",
-      "text": "새 영상 · #최정은 님에게 빠져들지 Do you? @izna_offcl",
-      "url": "https://www.youtube.com/watch?v=BJYMiM8J7eM",
       "src": "yt"
     },
     {
@@ -693,6 +693,11 @@
   },
   "videos": [
     {
+      "id": "RXgOQAHKSKY",
+      "title": "Love me",
+      "date": "2026.12.28"
+    },
+    {
       "id": "c9Geg8pDhSA",
       "title": "#마키 선배님에게 빠져들지 Do you? @andTEAM_official",
       "date": "2026.12.27"
@@ -725,11 +730,6 @@
     {
       "id": "ByvEqpObShk",
       "title": "산타 할아버지 안 오시면 흥입니다 😤",
-      "date": "2026.12.25"
-    },
-    {
-      "id": "1lplrn-CZW4",
-      "title": "[Special Clip] RESCENE (리센느) 2026 크리스마스 인사ㅣChristmas Message 💌",
       "date": "2026.12.25"
     }
   ]
