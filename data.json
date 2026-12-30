@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,6 +20,12 @@
   },
   "news": [
     {
+      "date": "2026.12.30",
+      "text": "새 영상 · RESCENE (리센느) MMA2026 Behind",
+      "url": "https://www.youtube.com/watch?v=MiWQw_FD77s",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.28",
       "text": "새 영상 · Love me",
       "url": "https://www.youtube.com/watch?v=RXgOQAHKSKY",
@@ -29,12 +35,6 @@
       "date": "2026.12.27",
       "text": "새 영상 · #마키 선배님에게 빠져들지 Do you? @andTEAM_official",
       "url": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.27",
-      "text": "새 영상 · 나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #마이 님@izna_offcl",
-      "url": "https://www.youtube.com/watch?v=M_1Qd2sozoE",
       "src": "yt"
     },
     {
@@ -693,6 +693,11 @@
   },
   "videos": [
     {
+      "id": "MiWQw_FD77s",
+      "title": "RESCENE (리센느) MMA2026 Behind",
+      "date": "2026.12.30"
+    },
+    {
       "id": "RXgOQAHKSKY",
       "title": "Love me",
       "date": "2026.12.28"
@@ -725,11 +730,6 @@
     {
       "id": "kIgkmCKHPn0",
       "title": "Perfect 리센느 등장 🖤",
-      "date": "2026.12.25"
-    },
-    {
-      "id": "ByvEqpObShk",
-      "title": "산타 할아버지 안 오시면 흥입니다 😤",
       "date": "2026.12.25"
     }
   ]
