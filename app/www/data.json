@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
+      "date": "2026.12.31",
+      "text": "새 영상 · 20살 등장 🤭✨",
+      "url": "https://www.youtube.com/watch?v=x-Sg965VKcg",
+      "src": "yt"
+    },
+    {
+      "date": "2026.12.31",
+      "text": "새 영상 · #핑클 선배님과 함께한 화이트 🤍@Official.FIN.K.L",
+      "url": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
+      "src": "yt"
+    },
+    {
       "date": "2026.12.30",
       "text": "새 영상 · RESCENE (리센느) MMA2026 Behind",
       "url": "https://www.youtube.com/watch?v=MiWQw_FD77s",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.28",
-      "text": "새 영상 · Love me",
-      "url": "https://www.youtube.com/watch?v=RXgOQAHKSKY",
-      "src": "yt"
-    },
-    {
-      "date": "2026.12.27",
-      "text": "새 영상 · #마키 선배님에게 빠져들지 Do you? @andTEAM_official",
-      "url": "https://www.youtube.com/watch?v=c9Geg8pDhSA",
       "src": "yt"
     },
     {
@@ -699,6 +699,16 @@
   },
   "videos": [
     {
+      "id": "x-Sg965VKcg",
+      "title": "20살 등장 🤭✨",
+      "date": "2026.12.31"
+    },
+    {
+      "id": "qYGqvz7GjNQ",
+      "title": "#핑클 선배님과 함께한 화이트 🤍@Official.FIN.K.L",
+      "date": "2026.12.31"
+    },
+    {
       "id": "MiWQw_FD77s",
       "title": "RESCENE (리센느) MMA2026 Behind",
       "date": "2026.12.30"
@@ -727,16 +737,6 @@
       "id": "nUlWL5vxqhY",
       "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #설윤 선배님@NMIXXOfficial",
       "date": "2026.12.26"
-    },
-    {
-      "id": "_Mn-LZbz9X8",
-      "title": "Merry Christmas REMINE🎄☃️",
-      "date": "2026.12.25"
-    },
-    {
-      "id": "kIgkmCKHPn0",
-      "title": "Perfect 리센느 등장 🖤",
-      "date": "2026.12.25"
     }
   ]
 }
