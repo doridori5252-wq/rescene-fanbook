@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
-      "date": "2026.12.31",
-      "text": "새 영상 · 20살 등장 🤭✨",
-      "url": "https://www.youtube.com/watch?v=x-Sg965VKcg",
+      "date": "2027.01.01",
+      "text": "새 영상 · 입맞추는 순간 잠에서 깬 그녀처럼 💙@MEOVV_OFFICIAL @TUIDE_official",
+      "url": "https://www.youtube.com/watch?v=K9CAaHu_piw",
       "src": "yt"
     },
     {
-      "date": "2026.12.31",
-      "text": "새 영상 · #핑클 선배님과 함께한 화이트 🤍@Official.FIN.K.L",
-      "url": "https://www.youtube.com/watch?v=qYGqvz7GjNQ",
+      "date": "2027.01.01",
+      "text": "새 영상 · [Special Clip] RESCENE (리센느) 2027 새해 인사 영상",
+      "url": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
       "src": "yt"
     },
     {
-      "date": "2026.12.30",
-      "text": "새 영상 · RESCENE (리센느) MMA2026 Behind",
-      "url": "https://www.youtube.com/watch?v=MiWQw_FD77s",
+      "date": "2027.01.01",
+      "text": "새 영상 · Do it Chu~♡@MEOVV_OFFICIAL @TUIDE_official",
+      "url": "https://www.youtube.com/watch?v=H7_7cZGzD9U",
       "src": "yt"
     },
     {
@@ -699,6 +699,21 @@
   },
   "videos": [
     {
+      "id": "K9CAaHu_piw",
+      "title": "입맞추는 순간 잠에서 깬 그녀처럼 💙@MEOVV_OFFICIAL @TUIDE_official",
+      "date": "2027.01.01"
+    },
+    {
+      "id": "6gAYNUrr5Vo",
+      "title": "[Special Clip] RESCENE (리센느) 2027 새해 인사 영상",
+      "date": "2027.01.01"
+    },
+    {
+      "id": "H7_7cZGzD9U",
+      "title": "Do it Chu~♡@MEOVV_OFFICIAL @TUIDE_official",
+      "date": "2027.01.01"
+    },
+    {
       "id": "x-Sg965VKcg",
       "title": "20살 등장 🤭✨",
       "date": "2026.12.31"
@@ -722,21 +737,6 @@
       "id": "c9Geg8pDhSA",
       "title": "#마키 선배님에게 빠져들지 Do you? @andTEAM_official",
       "date": "2026.12.27"
-    },
-    {
-      "id": "M_1Qd2sozoE",
-      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #마이 님@izna_offcl",
-      "date": "2026.12.27"
-    },
-    {
-      "id": "BJYMiM8J7eM",
-      "title": "#최정은 님에게 빠져들지 Do you? @izna_offcl",
-      "date": "2026.12.26"
-    },
-    {
-      "id": "nUlWL5vxqhY",
-      "title": "나를 부르는 echo🔊 ꒰ 𝐖𝐢𝐭𝐡 ꒱ #설윤 선배님@NMIXXOfficial",
-      "date": "2026.12.26"
     }
   ]
 }
