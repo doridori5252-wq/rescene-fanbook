@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02",
+  "updated": "2027-01-03",
   "debut": "2024-03-26",
   "board": {
     "url": "https://vdomvyobzkzdzbzspsvl.supabase.co",
@@ -20,21 +20,21 @@
   },
   "news": [
     {
-      "date": "2027.01.01",
-      "text": "새 영상 · 입맞추는 순간 잠에서 깬 그녀처럼 💙@MEOVV_OFFICIAL @TUIDE_official",
-      "url": "https://www.youtube.com/watch?v=K9CAaHu_piw",
+      "date": "2027.01.02",
+      "text": "새 영상 · Standing Next to You 💜",
+      "url": "https://www.youtube.com/watch?v=m02oZi6d3lM",
       "src": "yt"
     },
     {
-      "date": "2027.01.01",
-      "text": "새 영상 · [Special Clip] RESCENE (리센느) 2027 새해 인사 영상",
-      "url": "https://www.youtube.com/watch?v=6gAYNUrr5Vo",
+      "date": "2027.01.02",
+      "text": "새 영상 · 되고파 2027년 네 최애",
+      "url": "https://www.youtube.com/watch?v=0GEAgUgAuXA",
       "src": "yt"
     },
     {
-      "date": "2027.01.01",
-      "text": "새 영상 · Do it Chu~♡@MEOVV_OFFICIAL @TUIDE_official",
-      "url": "https://www.youtube.com/watch?v=H7_7cZGzD9U",
+      "date": "2027.01.02",
+      "text": "새 영상 · 2026 아니고 이제 2027",
+      "url": "https://www.youtube.com/watch?v=gpXY-7dB3B8",
       "src": "yt"
     },
     {
@@ -699,6 +699,21 @@
   },
   "videos": [
     {
+      "id": "m02oZi6d3lM",
+      "title": "Standing Next to You 💜",
+      "date": "2027.01.02"
+    },
+    {
+      "id": "0GEAgUgAuXA",
+      "title": "되고파 2027년 네 최애",
+      "date": "2027.01.02"
+    },
+    {
+      "id": "gpXY-7dB3B8",
+      "title": "2026 아니고 이제 2027",
+      "date": "2027.01.02"
+    },
+    {
       "id": "K9CAaHu_piw",
       "title": "입맞추는 순간 잠에서 깬 그녀처럼 💙@MEOVV_OFFICIAL @TUIDE_official",
       "date": "2027.01.01"
@@ -722,21 +737,6 @@
       "id": "qYGqvz7GjNQ",
       "title": "#핑클 선배님과 함께한 화이트 🤍@Official.FIN.K.L",
       "date": "2026.12.31"
-    },
-    {
-      "id": "MiWQw_FD77s",
-      "title": "RESCENE (리센느) MMA2026 Behind",
-      "date": "2026.12.30"
-    },
-    {
-      "id": "RXgOQAHKSKY",
-      "title": "Love me",
-      "date": "2026.12.28"
-    },
-    {
-      "id": "c9Geg8pDhSA",
-      "title": "#마키 선배님에게 빠져들지 Do you? @andTEAM_official",
-      "date": "2026.12.27"
     }
   ]
 }
